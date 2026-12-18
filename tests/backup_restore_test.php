@@ -26,6 +26,10 @@ use local_accessibilityreview\local\scanner;
 use restore_controller;
 use restore_dbops;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\backup_local_accessibilityreview_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\restore_local_accessibilityreview_plugin::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\finding_manager::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\resource_manager::class)]
 /**
  * Manual review work travels with a course backup and survives the first scan after restore.
  *

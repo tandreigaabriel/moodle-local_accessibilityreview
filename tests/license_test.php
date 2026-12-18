@@ -30,6 +30,7 @@ require_once(__DIR__ . '/fixtures/fake_license.php');
 
 use local_accessibilityreview\local\license;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\license::class)]
 /**
  * Licence state tests using Moodle's mocked HTTP transport.
  *

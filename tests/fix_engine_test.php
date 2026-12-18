@@ -22,6 +22,8 @@ use local_accessibilityreview\local\fix\fix_engine;
 use local_accessibilityreview\local\fix\fix_exception;
 use local_accessibilityreview\local\fix\html_editor;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\fix\fix_engine::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\fix\html_editor::class)]
 /**
  * Tests for targeted HTML fixes.
  *

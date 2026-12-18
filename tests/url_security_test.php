@@ -22,6 +22,10 @@ use local_accessibilityreview\local\links\security_helper;
 use local_accessibilityreview\local\links\url_guard;
 use local_accessibilityreview\local\links\vimeo;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\links\url_guard::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\links\security_helper::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\links\link_classifier::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\links\vimeo::class)]
 /**
  * SSRF protection, link classification and Vimeo handling.
  *
@@ -95,6 +99,7 @@ final class url_security_test extends \advanced_testcase {
      * @param string $url
      * @param string $reason
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('blocked_provider')]
     public function test_blocked(string $url, string $reason): void {
         $result = $this->guard()->check($url);
         $this->assertFalse($result['ok'], $url);

@@ -4,6 +4,7 @@
 
 - Declare support for Moodle 5.2 and 5.3 while retaining Moodle 4.5.
 - Test Moodle 4.5, 5.2 and 5.3 on MariaDB and PostgreSQL in CI.
+- Add non-JavaScript Behat coverage for reports, licence notice and permissions.
 
 ## 2.3.2
 

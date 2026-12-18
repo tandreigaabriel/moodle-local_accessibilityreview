@@ -22,6 +22,8 @@ use local_accessibilityreview\local\fixer;
 use local_accessibilityreview\local\progress;
 use local_accessibilityreview\local\scanner;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\fixer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\progress::class)]
 /**
  * Fixing content, undo, progress snapshots and the extra content areas.
  *
