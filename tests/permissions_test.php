@@ -22,6 +22,9 @@ use local_accessibilityreview\local\csv_safe;
 use local_accessibilityreview\local\findings_filter;
 use local_accessibilityreview\local\scanner;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\access::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\csv_safe::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\findings_filter::class)]
 /**
  * Capability defaults, server-side access checks and export safety.
  *

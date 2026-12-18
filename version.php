@@ -26,8 +26,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_accessibilityreview';
-$plugin->version = 2026112500;
+$plugin->version = 2026121800;
 $plugin->requires = 2024100700; // Moodle 4.5.
-$plugin->supported = [405, 405];
+$plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = 'v2.3.2';
+$plugin->release = 'v2.4.0';

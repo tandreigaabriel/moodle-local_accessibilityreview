@@ -22,6 +22,9 @@ use local_accessibilityreview\local\links\link_manager;
 use local_accessibilityreview\local\resource_manager;
 use local_accessibilityreview\local\scanner;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\scanner::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\finding_manager::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\resource_manager::class)]
 /**
  * End-to-end scanning and finding lifecycle tests.
  *

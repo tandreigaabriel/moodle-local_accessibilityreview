@@ -19,6 +19,7 @@ namespace local_accessibilityreview;
 use local_accessibilityreview\local\fixer;
 use local_accessibilityreview\task\cleanup;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\task\cleanup::class)]
 /**
  * Cleanup of the content copies kept for undo.
  *

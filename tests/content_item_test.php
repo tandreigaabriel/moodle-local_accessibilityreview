@@ -18,6 +18,7 @@ namespace local_accessibilityreview;
 
 use local_accessibilityreview\local\content\content_item;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\content\content_item::class)]
 /**
  * Conversion of every Moodle text format before checking.
  *
@@ -53,6 +54,7 @@ final class content_item_test extends \advanced_testcase {
      * @param string $text
      * @param string|null $expected
      */
+    #[\PHPUnit\Framework\Attributes\DataProvider('format_provider')]
     public function test_to_html_for_every_format(int $format, string $text, ?string $expected): void {
         $this->assertSame($expected, content_item::to_html($text, $format));
     }

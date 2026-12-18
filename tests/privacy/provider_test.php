@@ -22,6 +22,7 @@ use local_accessibilityreview\local\finding_manager;
 use local_accessibilityreview\local\history;
 use local_accessibilityreview\local\scanner;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\privacy\provider::class)]
 /**
  * Privacy provider tests.
  *

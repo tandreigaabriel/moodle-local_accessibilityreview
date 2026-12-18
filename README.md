@@ -58,8 +58,8 @@ requests are listed under [External requests](#external-requests).
 
 ## Requirements
 
-- Moodle 4.5 (developed against 4.5.x; `$plugin->requires = 2024100700`).
-- PHP 8.1 or later (target: 8.2), with the `dom` and `curl` extensions.
+- Moodle 4.5–5.3 (`$plugin->requires = 2024100700`).
+- PHP 8.2 or later (PHP 8.3 or later for Moodle 5.2 and 5.3), with the `dom` and `curl` extensions.
 - MariaDB, MySQL or PostgreSQL.
 - Cron running at least every few minutes, for ad-hoc tasks.
 - Optional: Poppler utilities and PHP `proc_open` for PDF analysis.

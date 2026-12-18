@@ -19,6 +19,8 @@ namespace local_accessibilityreview;
 use local_accessibilityreview\local\checks\contrast;
 use local_accessibilityreview\local\checks\html_checker;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\checks\html_checker::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_accessibilityreview\local\checks\contrast::class)]
 /**
  * Tests for the HTML checks and contrast calculation.
  *
