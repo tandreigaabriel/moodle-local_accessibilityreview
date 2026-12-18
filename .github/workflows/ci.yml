@@ -8,7 +8,7 @@ jobs:
 
     services:
       postgres:
-        image: postgres:14
+        image: ${{ matrix.postgres-image }}
         env:
           POSTGRES_USER: "postgres"
           POSTGRES_HOST_AUTH_METHOD: "trust"
@@ -20,7 +20,7 @@ jobs:
           --health-timeout 5s
           --health-retries 3
       mariadb:
-        image: mariadb:10.6
+        image: ${{ matrix.mariadb-image }}
         env:
           MYSQL_ROOT_PASSWORD: ''
           MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
@@ -41,9 +41,34 @@ jobs:
           - php: '8.2'
             moodle-branch: 'MOODLE_405_STABLE'
             database: mariadb
+            postgres-image: postgres:14
+            mariadb-image: mariadb:10.6
           - php: '8.2'
             moodle-branch: 'MOODLE_405_STABLE'
             database: pgsql
+            postgres-image: postgres:14
+            mariadb-image: mariadb:10.6
+
+          - php: '8.3'
+            moodle-branch: 'MOODLE_502_STABLE'
+            database: mariadb
+            postgres-image: postgres:17
+            mariadb-image: mariadb:11.4
+          - php: '8.3'
+            moodle-branch: 'MOODLE_502_STABLE'
+            database: pgsql
+            postgres-image: postgres:17
+            mariadb-image: mariadb:11.4
+          - php: '8.3'
+            moodle-branch: 'MOODLE_503_STABLE'
+            database: mariadb
+            postgres-image: postgres:17
+            mariadb-image: mariadb:11.4
+          - php: '8.3'
+            moodle-branch: 'MOODLE_503_STABLE'
+            database: pgsql
+            postgres-image: postgres:17
+            mariadb-image: mariadb:11.4
 
     steps:
       - name: Checkout plugin
@@ -69,7 +94,7 @@ jobs:
 
       - name: Install moodle-plugin-ci
         run: |
-          composer create-project -n moodlehq/moodle-plugin-ci ci ^4
+          composer create-project -n moodlehq/moodle-plugin-ci ci ^4.5
           echo "$(pwd)/ci/bin" >> $GITHUB_PATH
           echo "$(pwd)/ci/vendor/bin" >> $GITHUB_PATH
 
@@ -102,3 +127,6 @@ jobs:
 
       - name: PHPUnit
         run: moodle-plugin-ci phpunit
+
+      - name: Behat (non-JavaScript)
+        run: moodle-plugin-ci behat --tags='@local_accessibilityreview&&~@javascript'
